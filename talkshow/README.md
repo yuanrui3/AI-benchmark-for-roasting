@@ -37,6 +37,7 @@ Written 6–8 November 2026 by Xingguang Li with Claude. Released by the author 
 | `ratings/ratings_db.json` | The scores exactly as the page saved them. |
 | [`analysis/findings.txt`](analysis/findings.txt) | What predicts the scores (no model involved). Rebuilt by `analysis/analyze.py`. |
 | `analysis/pairs_rated.jsonl`, `pairs_revision.jsonl` | Judge-ready pairs: 1,106 pairs of punchlines at least two points apart, and 11 pairs of a deleted line against its rewrite. |
+| [`analysis/judge_anchor.txt`](analysis/judge_anchor.txt) | How well Claude Opus 5.5, as a judge, tracks the scores. Rebuilt by `analysis/judge_anchor.py`. |
 | `analysis/build.py`, `analyze.py`, `revision_pairs.py` | The scripts that produce the data files from the pages. |
 
 On github.com the HTML links in this table show page source. Use the "Read it online" links above for the working
@@ -84,6 +85,12 @@ uv run python external_anchor.py --run ext-anchor --pairs talkshow/analysis/pair
 uv run python external_anchor.py --run ext-anchor --pairs talkshow/analysis/pairs_revision.jsonl \
     --judges judge-opus --lang zh --bands 3,2
 ```
+
+Result for Claude Opus 5.5 (17 December 2026): it picks the higher-scored line **56%** of the time [95% interval 48–64%],
+no better on wider score gaps, so agreement with the co-author is not shown. A few low-scored lines sit in up to 20 pairs
+each; with no line used twice the figure is 59% [51–67%]. It preferred the rewrite over the cut line in both orders on 7
+of 11. Whether the judge or a single rater's taste is the odd one out needs other readers: that is the
+[reader pilot](readers/README.md). Intervals resample punchlines; details in `analysis/judge_anchor.txt`.
 
 `rated_pairs.py` in the repository root rebuilds the pairs with other settings, or from any other scored joke set.
 

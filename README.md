@@ -22,9 +22,14 @@ Full report of the main run: [`runs/pilot/report.md`](runs/pilot/report.md). Lea
   Claude-written roasts and 94–99% on other models' roasts, never prefers an explained joke, and shows no position
   bias. **Claude Sonnet 5.5 is not**: it prefers explained jokes 17–27% of the time and takes the first-shown roast
   up to three times in four.
-- **The judge agrees with human crowds.** Opus picks the crowd-preferred New Yorker caption-contest caption **77%**
+- **The judge agrees with human crowds in English.** Opus picks the crowd-preferred New Yorker caption-contest caption **77%**
   of the time (GPT-4 in the literature: 67%; a judge fine-tuned on the crowd data: 82–85%) and the funnier FunLines
-  headline 67% (71% at a clear crowd margin). It agreed 77% with a single human rater's 47 decisive votes on roasts.
+  headline 67% (71% at a clear crowd margin).
+- **In Chinese that agreement is not shown.** Opus agreed 77% with one rater's 47 decisive votes on Chinese roasts,
+  but on 1,102 pairs of Chinese stand-up punchlines scored by their co-author it picked the higher-scored line only
+  **56%** of the time [48%, 64%], which is not distinguishable from a coin flip. One rater and lines read out of
+  context, so this does not say whether the judge or the scores are at fault; a [reader pilot](talkshow/readers/README.md)
+  is set up to find out. Until then, read the Chinese rankings as the judge's opinion.
 - **The benchmark orders models by size.** On the same prompt, Opus beats Sonnet 74–85% and Sonnet beats Haiku
   74–94%, with non-overlapping intervals.
 - **Prompting matters more than facts.** Among Opus prompts, a house-style comedy skill wins in both languages;
@@ -90,16 +95,18 @@ credentials are the damage tests in `runs/pilot/report.md` and the crowd anchor 
 
 ## FAQ
 
-**Can an LLM judge humor?** Opus 5.5 can, at the level of the best published zero-shot judges (77% on caption-contest
-crowd pairs, where humans agree with each other at roughly 50–65%). Sonnet 5.5 cannot be trusted on close pairs.
+**Can an LLM judge humor?** In English, Opus 5.5 can, at the level of the best published zero-shot judges (77% on
+caption-contest crowd pairs, where humans agree with each other at roughly 50–65%). In Chinese it passes the damage
+tests, but its agreement with human taste is not established (see Key findings). Sonnet 5.5 cannot be trusted on close pairs.
 
 **How do you validate a humor judge without human raters?** Degrade real roasts in seven known ways and check the judge
 prefers the original every time; then check it against a public human-preference set. Both are in this repo and are
 generic to any subjective judge.
 
 **Is there a Chinese humor benchmark here?** Yes: every target is roasted in Chinese with native prompts, judged by a
-judge validated on Chinese damage tests. There is no public Chinese humor-preference dataset, so the Chinese anchor is
-the damage tests, 100 votes from one rater, and that rater's 0–10 scores on 379 Chinese stand-up punchlines ([`talkshow/`](talkshow/README.md); 1,106 judge-ready pairs, judge run pending).
+judge validated on Chinese damage tests. There is no public Chinese humor-preference dataset, so the Chinese
+evidence is the damage tests, 100 votes from one rater, and that rater's 0–10 scores on 379 stand-up punchlines, which
+the judge barely tracks ([`judge_anchor.txt`](talkshow/analysis/judge_anchor.txt)).
 
 **What does it cost?** Opus judge calls are about $0.008 each at low effort; a 250-pair pool judged both ways is about
 $4. The full Claude-side run (2,080 roasts, every stage) was about $175.
@@ -154,7 +161,7 @@ not included and keep their own licences.
 
 Generation is Claude-only until the other families run; the judge and most generators share a family, so
 self-preference is bounded (at most five points across runs) but not measured. Human calibration is one rater and
-two public English sets. The Chinese half of the practice-target pool is part-judged.
+two public English sets; the judge's Chinese taste is not validated against people. The Chinese half of the practice-target pool is part-judged.
 
 *Keywords: LLM humor benchmark, roast generation, computational humor, LLM-as-a-judge, humor evaluation, Chinese
 humor, 吐槽, 脱口秀, 人比AI更像AI, human-AI co-writing, authorship attribution, comedy writing evaluation, Claude Opus 5.5, Bradley–Terry leaderboard, New Yorker caption contest.*

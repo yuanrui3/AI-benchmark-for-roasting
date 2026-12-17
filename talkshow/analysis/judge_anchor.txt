@@ -1,0 +1,35 @@
+judge-opus against the co-author's scores: 1102 pairs at least two points apart, each judged in both orders.
+Order: takes the first-shown line 51% of the time, changes its pick with the order on 16% of pairs.
+
+Share of judgements that pick the higher-scored line [95% interval, resampling punchlines]; chance is 50%
+  all pairs                                     1102    56%  [48%, 64%]
+  same section                                   496    56%  [45%, 65%]
+  different sections                             606    57%  [48%, 66%]
+  score gap 2                                    828    58%  [50%, 66%]
+  score gap 3                                    203    55%  [41%, 69%]
+  score gap 4 or more                             71    39%  [10%, 68%]
+  pairs where the judge keeps its pick           927    58%  [48%, 67%]
+  one of the two lines was later cut             280    56%  [42%, 71%]
+  neither line was cut                           822    57%  [48%, 66%]
+  both or neither line carries a 【section】 tag   632    55%  [46%, 63%]
+
+The same over pairs that share no punchline (some lines sit in up to 20 pairs above and weigh that much more;
+added after seeing the result, so read it as a check on the table, not as a better number)
+  all pairs                                      113    59%  [51%, 67%]
+  same section                                    75    56%  [45%, 66%]
+
+How often the judge prefers a line, by the co-author's score for it (50% everywhere = no shared taste)
+  scored 5 or less                                 7 lines   66%
+  scored 6                                        34 lines   42%
+  scored 7                                       103 lines   38%
+  scored 8                                       131 lines   49%
+  scored 9                                        77 lines   59%
+  scored 10                                       11 lines   61%
+
+What the judge goes for, over pairs where it keeps its pick, beside what the co-author went for
+  judge picks the longer line                    915    58%  [51%, 65%]
+    co-author                                    915    47%  [39%, 55%]
+  judge picks the line with the higher AI share   621    46%  [37%, 55%]
+    co-author                                    621    45%  [34%, 56%]
+
+A cut line against its rewrite (11 pairs; the rewrite scored higher every time): the judge picks the rewrite in both orders on 7, in neither on 2, depends on the order on 2.
