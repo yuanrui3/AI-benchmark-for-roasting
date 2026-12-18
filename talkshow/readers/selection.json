@@ -6,280 +6,460 @@
    "section": "第五组：自我评价、意识",
    "gap": 2.0,
    "author_pick": "renbi-185",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": true,
+    "2": true,
+    "3": true
+   }
   },
   {
    "pair_id": "renbi-375-377",
    "section": "只敢骂一个人的人",
    "gap": 2.0,
    "author_pick": "renbi-375",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": false,
+    "2": true
+   }
   },
   {
    "pair_id": "renbi-290-352",
    "section": "最不让人锐评的人",
    "gap": 2.0,
    "author_pick": "renbi-290",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": false,
+    "2": false,
+    "3": true
+   }
   },
   {
    "pair_id": "renbi-293-206",
    "section": "最不让人锐评的人",
    "gap": 2.0,
    "author_pick": "renbi-293",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": false,
+    "2": true,
+    "3": false
+   }
   },
   {
    "pair_id": "renbi-285-374",
    "section": "只敢骂一个人的人",
    "gap": 2.0,
    "author_pick": "renbi-285",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": true,
+    "2": false,
+    "3": false
+   }
   },
   {
    "pair_id": "renbi-40-43",
    "section": "第三组：费电、概率、可预测",
    "gap": 2.0,
    "author_pick": "renbi-43",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": true,
+    "2": false
+   }
   },
   {
    "pair_id": "renbi-272-322",
    "section": "古法编程与三十五岁",
    "gap": 2.0,
    "author_pick": "renbi-322",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": false,
+    "2": true,
+    "3": false
+   }
   },
   {
    "pair_id": "renbi-297-192",
    "section": "结尾：请打分",
    "gap": 2.0,
    "author_pick": "renbi-192",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": true,
+    "2": false,
+    "3": true
+   }
   },
   {
    "pair_id": "renbi-318-116",
    "section": "插话：退场（含重庆）",
    "gap": 2.0,
    "author_pick": "renbi-116",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": true,
+    "2": false
+   }
   },
   {
    "pair_id": "renbi-309-25",
    "section": "第二组：注意力、时空、创新、抄袭",
    "gap": 2.0,
    "author_pick": "renbi-309",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": false,
+    "2": false
+   }
   },
   {
    "pair_id": "renbi-42-41",
    "section": "第三组：费电、概率、可预测",
    "gap": 2.0,
    "author_pick": "renbi-42",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": true,
+    "2": true
+   }
   },
   {
    "pair_id": "renbi-345-342",
    "section": "古法编程与三十五岁",
    "gap": 3.0,
    "author_pick": "renbi-345",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": false,
+    "2": true
+   }
   },
   {
    "pair_id": "renbi-371-222",
    "section": "最不让人锐评的人",
    "gap": 2.0,
    "author_pick": "renbi-222",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": false,
+    "2": false,
+    "3": true
+   }
   },
   {
    "pair_id": "renbi-69-341",
    "section": "古法编程与三十五岁",
    "gap": 2.0,
    "author_pick": "renbi-69",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": false,
+    "2": true
+   }
   },
   {
    "pair_id": "renbi-228-376",
    "section": "只敢骂一个人的人",
    "gap": 2.0,
    "author_pick": "renbi-228",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": true,
+    "2": true
+   }
   },
   {
    "pair_id": "renbi-4-311",
    "section": "开场：发布会",
    "gap": 2.0,
    "author_pick": "renbi-311",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": false,
+    "2": false
+   }
   },
   {
    "pair_id": "renbi-210-197",
    "section": "第三位师父",
    "gap": 2.0,
    "author_pick": "renbi-210",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": false,
+    "2": true
+   }
   },
   {
    "pair_id": "renbi-217-263",
    "section": "十个猜想，七百二十二篇",
    "gap": 2.0,
    "author_pick": "renbi-217",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": true,
+    "2": true
+   }
   },
   {
    "pair_id": "renbi-248-369",
    "section": "工人贵族",
    "gap": 2.0,
    "author_pick": "renbi-248",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": true,
+    "2": true,
+    "3": true
+   }
   },
   {
    "pair_id": "renbi-187-310",
    "section": "第十六项：能坐牢",
    "gap": 2.0,
    "author_pick": "renbi-310",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": false,
+    "2": true
+   }
   },
   {
    "pair_id": "renbi-74-325",
    "section": "好看的和不好看的",
    "gap": 2.0,
    "author_pick": "renbi-325",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": false,
+    "2": false,
+    "3": true
+   }
   },
   {
    "pair_id": "renbi-120-123",
    "section": "最不让人锐评的人",
    "gap": 2.0,
    "author_pick": "renbi-123",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": true,
+    "2": true,
+    "3": true
+   }
   },
   {
    "pair_id": "renbi-251-170",
    "section": "自黑",
    "gap": 2.0,
    "author_pick": "renbi-251",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": false,
+    "2": false
+   }
   },
   {
    "pair_id": "renbi-259-2",
    "section": "开场：发布会",
    "gap": 5.0,
    "author_pick": "renbi-259",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": false,
+    "2": true,
+    "3": false
+   }
   },
   {
    "pair_id": "renbi-87-92",
    "section": "男人和女人",
    "gap": 2.0,
    "author_pick": "renbi-87",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": true,
+    "2": true
+   }
   },
   {
    "pair_id": "renbi-30-278",
    "section": "第二组：注意力、时空、创新、抄袭",
    "gap": 2.0,
    "author_pick": "renbi-30",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": false,
+    "2": false
+   }
   },
   {
    "pair_id": "renbi-135-140",
    "section": "十个猜想，七百二十二篇",
    "gap": 3.0,
    "author_pick": "renbi-140",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": true,
+    "2": false
+   }
   },
   {
    "pair_id": "renbi-3-299",
    "section": "开场：发布会",
    "gap": 2.0,
    "author_pick": "renbi-299",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": false,
+    "2": false,
+    "3": true
+   }
   },
   {
    "pair_id": "renbi-240-95",
    "section": "两位师父",
    "gap": 2.0,
    "author_pick": "renbi-240",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": false,
+    "2": false,
+    "3": false
+   }
   },
   {
    "pair_id": "renbi-302-55",
    "section": "第四组：讨好、玩梗、AI味",
    "gap": 2.0,
    "author_pick": "renbi-55",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": false,
+    "2": false,
+    "3": false
+   }
   },
   {
    "pair_id": "renbi-230-378",
    "section": "只敢骂一个人的人",
    "gap": 2.0,
    "author_pick": "renbi-230",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": true,
+    "2": false,
+    "3": false
+   }
   },
   {
    "pair_id": "renbi-128-121",
    "section": "最不让人锐评的人",
    "gap": 2.0,
    "author_pick": "renbi-121",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": true,
+    "2": false,
+    "3": true
+   }
   },
   {
    "pair_id": "renbi-268-144",
    "section": "朋友",
    "gap": 2.0,
    "author_pick": "renbi-268",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": true,
+    "2": true,
+    "3": false
+   }
   },
   {
    "pair_id": "renbi-127-294",
    "section": "最不让人锐评的人",
    "gap": 2.0,
    "author_pick": "renbi-294",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": false,
+    "2": true
+   }
   },
   {
    "pair_id": "renbi-339-323",
    "section": "古法编程与三十五岁",
    "gap": 2.0,
    "author_pick": "renbi-339",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": false,
+    "2": true,
+    "3": true
+   }
   },
   {
    "pair_id": "renbi-301-29",
    "section": "第二组：注意力、时空、创新、抄袭",
    "gap": 2.0,
    "author_pick": "renbi-29",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": true,
+    "2": true
+   }
   },
   {
    "pair_id": "renbi-258-254",
    "section": "开场：发布会",
    "gap": 2.0,
    "author_pick": "renbi-258",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": true,
+    "2": false,
+    "3": false
+   }
   },
   {
    "pair_id": "renbi-223-124",
    "section": "最不让人锐评的人",
    "gap": 2.0,
    "author_pick": "renbi-124",
-   "third_reader": true
+   "third_reader": true,
+   "author_left": {
+    "1": true,
+    "2": false,
+    "3": false
+   }
   },
   {
    "pair_id": "renbi-367-250",
    "section": "工人贵族",
    "gap": 2.0,
    "author_pick": "renbi-367",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": true,
+    "2": false
+   }
   },
   {
    "pair_id": "renbi-357-132",
    "section": "解构的人",
    "gap": 2.0,
    "author_pick": "renbi-357",
-   "third_reader": false
+   "third_reader": false,
+   "author_left": {
+    "1": true,
+    "2": true
+   }
   }
  ]
 }

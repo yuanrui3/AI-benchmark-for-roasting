@@ -52,6 +52,7 @@
     <div class="notice" id="loadstate">Loading pairs…</div>
     <label>Your name or handle · 你的名字或网名 <input id="name" placeholder="rater 2"></label>
     <label>Language to rate · 评哪种语言 <select id="lang"></select></label>
+    <label id="slotbox" class="hidden"><span id="slotlabel">Reader slot · 读者编号</span> <select id="slot"></select></label>
     <label>Languages you read fluently · 你能流畅阅读的语言 <input id="languages" placeholder="Chinese, English"></label>
     <label>What you find funny (shows, comedians, forums) · 你觉得什么好笑（节目、演员、论坛） <textarea id="humor"></textarea></label>
     <label>Dark humor tolerance, 1 (none) to 5 (anything) · 黑色幽默接受度 1–5 <input id="dark" type="number" min="1" max="5" value="3"></label>
@@ -109,15 +110,33 @@
   const $ = id => document.getElementById(id);
   const DATA = window.PAIRS || null;
   const state = { rater: null, lang: null, idx: 0, votes: [], fam: {}, t0: 0 };  // fam: target_id -> well | heard | none
-  const KEY = () => `roastbench:${DATA && DATA.run}:${state.lang}:${state.rater && state.rater.name}`;
+  const KEY = () => `roastbench:${DATA && DATA.run}:${state.lang}:${state.rater && state.rater.name}${state.rater && state.rater.slot ? ':slot' + state.rater.slot : ''}`;
 
-  function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  // FNV-1a, then a murmur3 finaliser: without it the lowest bit of FNV depends only on the XOR of the inputs' lowest bits,
+  // so one rater name flipped every pair or none relative to another name (left/right was not randomised between raters).
+  function hash(s) {
+    let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; return h >>> 0;
+  }
   function pairsFor(lang) { return DATA.pairs.filter(p => p.lang === lang); }
-  function swapped(p) { return hash(state.rater.name + '|' + p.pair_id) % 2 === 1; }
+  // A pool with reader slots (DATA.slots) assigns the layout per slot in p.layout, counterbalanced by its builder;
+  // otherwise the top bit of the hash of rater name and pair decides.
+  function swapped(p) {
+    const sl = state.rater.slot;
+    if (sl && p.layout && p.layout[sl] !== undefined) return p.layout[sl] === 1;
+    return (hash(state.rater.name + '|' + p.pair_id) >>> 31) === 1;
+  }
 
   function init() {
     if (!DATA) { $('loadstate').textContent = 'pairs.js did not load; it must sit beside index.html. Unzip the whole folder first and open index.html from inside it, not from the zip itself. In the Claude app, open the page by its http://127.0.0.1:8765/… address, not as a file. · pairs.js 没加载上：先把整个文件夹解压出来，再从里面打开 index.html，不要在压缩包里直接打开。'; $('start').disabled = true; return; }
     applyUi(DATA.ui || {});
+    if (Array.isArray(DATA.slots) && DATA.slots.length) {
+      $('slotbox').classList.remove('hidden');
+      { const o = document.createElement('option'); o.value = ''; o.textContent = '—'; $('slot').appendChild(o); }
+      for (const sl of DATA.slots) { const o = document.createElement('option'); o.value = sl; o.textContent = sl; $('slot').appendChild(o); }
+      const want = new URLSearchParams(location.search).get('slot');
+      if (want && DATA.slots.includes(want)) $('slot').value = want;
+    }
     $('loadstate').textContent = `Run "${DATA.run}": ${DATA.pairs.length} pairs (${DATA.langs.map(l => l + ' ' + pairsFor(l).length).join(', ')}).`;
     for (const l of DATA.langs) { const o = document.createElement('option'); o.value = l; o.textContent = l === 'zh' ? '中文' : l === 'en' ? 'English' : l; $('lang').appendChild(o); }
     try {
@@ -132,7 +151,7 @@
   function applyUi(U) {
     const set = (id, v) => { if (typeof v === 'string') $(id).textContent = v; };
     set('title', U.title); set('intro', U.intro); set('keys', U.keys); set('tlabel', U.target_label); set('famq', U.fam_prompt);
-    set('bleft', U.left); set('bright', U.right);
+    set('bleft', U.left); set('bright', U.right); set('slotlabel', U.slot_label);
     if (Array.isArray(U.fam)) document.querySelectorAll('[data-fam]').forEach((b, i) => { if (U.fam[i]) b.textContent = U.fam[i]; });
     if (U.tie) { $('btie').classList.remove('hidden'); set('btie', U.tie); }
     if (U.both_bad === false) $('bbad').classList.add('hidden');
@@ -145,7 +164,9 @@
     if (!name) { alert('Name or handle, please. It only labels your export file.'); return; }
     const hsq = [1, 2, 3, 4].map(i => Math.min(7, Math.max(1, Number($('hsq' + i).value) || 4)));
     const hsqAgg = Math.round(((hsq[0] + (8 - hsq[1]) + hsq[2] + hsq[3]) / 4) * 100) / 100;  // item 2 reverse-scored
-    state.rater = { name, languages: $('languages').value.trim(), humor: $('humor').value.trim(), dark: Number($('dark').value), offlimits: $('offlimits').value.trim(), hsq, hsq_agg: hsqAgg };
+    const slot = (Array.isArray(DATA.slots) && DATA.slots.length) ? $('slot').value : null;
+    if (slot === '') { alert('Open the link you were sent: it carries your reader number. · 请用发给你的那个链接打开，链接里带着你的读者编号。'); return; }
+    state.rater = { name, slot, languages: $('languages').value.trim(), humor: $('humor').value.trim(), dark: Number($('dark').value), offlimits: $('offlimits').value.trim(), hsq, hsq_agg: hsqAgg };
     state.lang = $('lang').value;
     try { localStorage.setItem('roastbench:last', JSON.stringify({ ...state.rater, lang: state.lang })); } catch (e) {}
     try { const saved = localStorage.getItem(KEY()); if (saved) { const s = JSON.parse(saved); state.votes = s.votes || []; state.idx = s.idx || 0; state.fam = s.fam || {}; } } catch (e) {}
@@ -193,7 +214,7 @@
     const out = { run: DATA.run, lang: state.lang, rater: state.rater, exported: new Date().toISOString(), familiarity: state.fam, votes: state.votes };
     const blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = `votes_${DATA.run}_${state.lang}_${state.rater.name.replace(/[^\w一-鿿-]+/g, '_')}.json`;
+    a.download = `votes_${DATA.run}_${state.lang}${state.rater.slot ? '_slot' + state.rater.slot : ''}_${state.rater.name.replace(/[^\w一-鿿-]+/g, '_')}.json`;
     document.body.appendChild(a); a.click(); a.remove();
   }
 
